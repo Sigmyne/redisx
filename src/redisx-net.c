@@ -651,7 +651,7 @@ static int rHelloAsync(RedisClient *cl, const char *clientID) {
   RedisConfig *config = &p->config;
   RESP *reply;
   char proto[20];
-  const char *args[6];
+  const char *args[7];
   int status, k = 0;
 
   args[k++] = "HELLO";
