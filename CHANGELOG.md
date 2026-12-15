@@ -18,6 +18,14 @@ Feature release, with bug fixes.
  - #49: Fix broken OpenMP support for parallel cluster connect / disconnect.
  
  - #51: Thread safe portable mutex initializations (Windows and POSIX).
+ 
+ - Fixed error checking for thread creation failure. Any return value other than 0 is a fail. Specifically,
+   `pthread_create()` returns an `errno`-like positive return value on error, so the prior checking for &lt;0 does not
+   detect errors.
+   
+ - Fixed buffer overflow in `rHelloAsync()`.
+ 
+ - Fixed `rGetScriptAsync()` returning local string reference.
 
 ### Added
 
