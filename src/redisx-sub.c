@@ -650,10 +650,9 @@ static int rStartSubscriptionListenerAsync(Redis *redis) {
 
   p->isSubscriptionListenerEnabled = TRUE;
 
-  if (xthread_create(&p->subscriptionListenerTID, RedisSubscriptionListener, redis) < 0) {
-    perror("ERROR! Redis-X : create SubscriptionListener thread");
+  if (xthread_create(&p->subscriptionListenerTID, RedisSubscriptionListener, redis) != 0) {
     p->isSubscriptionListenerEnabled = FALSE;
-    return -1;
+    return x_error(-1, EAGAIN, "rStartSubscriptionListernerAsync", "could not create SubscriptionListener thread");
   }
 
 #if SET_PRIORITIES

@@ -1231,10 +1231,9 @@ static int rStartPipelineListenerAsync(Redis *redis) {
 
   p->isPipelineListenerEnabled = TRUE;
 
-  if (xthread_create(&p->pipelineListenerTID, RedisPipelineListener, redis) < 0) {
-    perror("ERROR! Redis-X : create PipelineListener thread");
+  if (xthread_create(&p->pipelineListenerTID, RedisPipelineListener, redis) != 0) {
     p->isPipelineListenerEnabled = FALSE;
-    return -1;
+    return x_error(-1, EAGAIN, "rStartPipelineListernerAsync", "could not create PipelineListener thread");
   }
 
 #if SET_PRIORITIES

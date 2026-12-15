@@ -370,10 +370,9 @@ int rClusterRefresh(RedisCluster *cluster) {
   // Get exclusive access to the cluster configuration
   xmut_lock(&cp->mutex);
 
-  errno = 0;
-  if(xthread_create(&tid, ClusterRefreshThread, cluster) < 0) {
+  if(xthread_create(&tid, ClusterRefreshThread, cluster) != 0) {
     xmut_unlock(&cp->mutex);
-    return x_error(X_FAILURE, errno, fn, "failed to start refresher thread");
+    return x_error(X_FAILURE, EAGAIN, fn, "failed to start refresher thread");
   }
 
   return X_SUCCESS;

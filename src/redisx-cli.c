@@ -188,8 +188,8 @@ static int interactive(Redis *redis) {
 
   using_history();
 
-  if(xthread_create(&listenerTID, ListenerThread, NULL) < 0) {
-    perror("ERROR! launching listener thread");
+  if(xthread_create(&listenerTID, ListenerThread, NULL) != 0) {
+    fprintf(stderr, "ERROR! launching listener thread");
     exit(1);
   }
 
