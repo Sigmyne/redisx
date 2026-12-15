@@ -82,7 +82,7 @@ static const char **rGetScriptArgs(const char *sha1, const char **keys, const ch
 
   args[i++] = "EVALSHA";
   args[i++] = (char *) sha1;
-  args[i++] = sn;
+  args[i++] = xStringCopyOf(sn);
 
   for(k = 0; k < nkeys; k++) args[i++] = (char *) keys[k];
   for(k = 0; k < nparams; k++) args[i++] = (char *) params[k];
@@ -104,12 +104,14 @@ static const char **rGetScriptArgs(const char *sha1, const char **keys, const ch
  *                  NULL if the script does not take any parameters.
  * @return          X_SUCCESS (0) if successful or else X_NULL if the `redis` or `sha1` parameters
  *                  are NULL, or else an error code (&lt;0) from redisxSendArrayRequestAsync().
+ *                  Note, that after use, the third element if the returned value is dyncamically
+ *                  allocated, and should be freed (all other elements are static strings or one
+ *                  of the supplied values).
  *
  * @sa redisxRunScript()
  * @sa redisxLoadScript()
  * @sa redisxLockConnected()
  */
-
 int redisxRunScriptAsync(RedisClient *cl, const char *sha1, const char **keys, const char **params) {
   static const char *fn = "redisxRunScriptAsync";
 
@@ -124,6 +126,7 @@ int redisxRunScriptAsync(RedisClient *cl, const char *sha1, const char **keys, c
   if(!args) return x_trace(fn, NULL, nargs);
 
   status = redisxSendArrayRequestAsync(cl, (const char **) args, NULL, nargs);
+  free((char *) args[2]);
   free(args);
 
   prop_error(fn, status);
@@ -169,6 +172,7 @@ RESP *redisxRunScript(Redis *redis, const char *sha1, const char **keys, const c
   }
 
   reply = redisxArrayRequest(redis, args, NULL, nargs, status);
+  free((char *) args[2]);
   free(args);
 
   return reply;
