@@ -174,7 +174,7 @@ static void PushProcessor(RedisClient *cl, RESP *resp, void *ptr) {
   printRESP(resp);
 }
 
-static int interactive(Redis *redis) {
+static int interactive() {
   xthread_type listenerTID;
   size_t len = strlen(host) + 20;
   char *prompt = malloc(len);
@@ -512,7 +512,7 @@ int main(int argc, const char *argv[]) {
     }
   }
 
-  if(!cmdargs) return interactive(redis);
+  if(!cmdargs) return interactive();
 
   while(cmdargs[nargs]) nargs++;
 
