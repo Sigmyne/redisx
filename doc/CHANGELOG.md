@@ -14,7 +14,7 @@ Upcoming bug-fix release, expected around 15 January 2026.
 ### Fixed
 
  - Fixed error checking for thread creation failure. Any return value other than 0 is a fail. Specifically,
-   `pthread_create()` returns an `errno`-like positive return value on error, so the prior checking for &lt;0 does not
+   `pthread_create()` returns an `errno`-like positive return value on error, so the prior checking for &lt;0 did not
    detect errors.
    
  - Fixed buffer overflow in `rHelloAsync()`.
