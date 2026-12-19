@@ -164,11 +164,11 @@
           <topic label="REDISX_TCP_PORT" href="redisx_8h.html#aecec1b5bff8cfc6bd9407b848b09f20d"/>
           <topic label="REDISX_VERSION_STRING" href="redisx_8h.html#a1f22a8f5e970a292c5539f8fcfe139e8"/>
           <topic label="RESP3_CONTINUED" href="redisx_8h.html#ac8f311a1aacb893bb4e8650e8de9325e"/>
-          <topic label="RedisErrorHandler" href="redisx_8h.html#a1c01a3b6357a4dd0ad9499d85d4c0368"/>
-          <topic label="RedisPipelineProcessor" href="redisx_8h.html#abd8ec8743c997fa372e4ebb27dfd9d33"/>
-          <topic label="RedisPushProcessor" href="redisx_8h.html#ac819fe43d592df70e8bbc6b25f4d090b"/>
-          <topic label="RedisSocketConfigurator" href="redisx_8h.html#a356281f9b55b794cb988b44761bbd0ba"/>
-          <topic label="RedisSubscriberCall" href="redisx_8h.html#aeb7d6976a06d6b51780b1c9d3f927ef8"/>
+          <topic label="RedisErrorHandler" href="redisx_8h.html#ad8352f5f9dc3512db31e301c97bd457c"/>
+          <topic label="RedisPipelineProcessor" href="redisx_8h.html#a5e389ce68d31613d58b7e23a19176eeb"/>
+          <topic label="RedisPushProcessor" href="redisx_8h.html#adc246788c2ad5069068398a6808f04d4"/>
+          <topic label="RedisSocketConfigurator" href="redisx_8h.html#ab6343058a0fc376b03c7117c70cfd019"/>
+          <topic label="RedisSubscriberCall" href="redisx_8h.html#a603fe079ec672b915af19319342eabed"/>
           <topic label="redisx_channel" href="redisx_8h.html#a5349b7340813fbd1e32d04ed650bc3d9">
             <topic label="REDISX_INTERACTIVE_CHANNEL" href="redisx_8h.html#a5349b7340813fbd1e32d04ed650bc3d9a65b4f2926885665960480d008ab2a456"/>
             <topic label="REDISX_PIPELINE_CHANNEL" href="redisx_8h.html#a5349b7340813fbd1e32d04ed650bc3d9a7a240839c1e943706535b8d69a605f0c"/>

@@ -52,7 +52,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"redisx_8h.html#a48e370d18ae57f463116e2cfe52570ce"
+"redisx_8h.html#a4c268c33f23438af67117b09c26ec615"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
